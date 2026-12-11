@@ -1,0 +1,53 @@
+timezone: Europe/London
+picks: { min: 4, max: 7 }
+window_days: 7
+
+brand:
+  purple: "#381f52"
+  overlay_opacity: 0.75
+  font: assets/urb_font.ttf   # the site's Futura; URB confirmed its licence covers this use
+  logo: assets/urb_logo.png
+  # Used when the main font lacks a glyph (e.g. non-Latin titles). First font
+  # covering the whole label wins; paths that don't exist are skipped.
+  fallback_fonts:
+    - /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+    - /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc
+    - C:/Windows/Fonts/arialbd.ttf
+    - C:/Windows/Fonts/msyhbd.ttc
+
+audio:
+  mode: "on"               # "on" | "off" (off = silent video fallback). Quoted: bare on/off are YAML booleans.
+  clip_seconds: 10
+  clip_start: 10           # seconds into Deezer's 30s preview
+
+discovery:
+  use_deezer_editorial: true   # Deezer's own lists; often thin, see README
+  use_musicbrainz: true        # the main pool
+  deezer_genres: [0, 132, 152, 85, 116, 113, 106, 466]  # All, Pop, Rock, Alternative, Rap, Dance, Electro, Folk
+  mb_max_artist_lookups: 3000  # per run, at 1/second. The cache makes later runs far quicker.
+
+selection:
+  uk_only: true
+  exclude_artist_repeat_weeks: 8
+  max_fans: null           # optional soft cap on Deezer fans, to favour new music over megastars
+  require_approval: false  # true = Friday only posts picks approved with `nmf approve`
+
+publish:
+  method: email            # email = send the clips to email_to | instagram = post them as Stories
+  email_to:
+    - marketing@uniradiobath.com
+    - manager@uniradiobath.com
+  # The rest only applies when method is instagram.
+  gap_seconds: 45          # between Stories so they appear in order
+  login_flow: instagram    # instagram (graph.instagram.com) | facebook (graph.facebook.com)
+  api_version: v27.0       # the version in Meta's docs on 2026-11-05
+  poll_seconds: 15
+  poll_timeout_seconds: 300
+
+hosting:
+  public_base_url: https://REPLACE-ME/nmf-media/
+  local_dir: output/hosted/   # on the server, e.g. /var/www/nmf-media/
+  retain_days: 3
+
+notify:
+  channel: email           # console | email | telegram | slack
