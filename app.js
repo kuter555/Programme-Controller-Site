@@ -2029,7 +2029,12 @@
       // The public schedule shows the two studios; Roadshow equipment is for members and admin.
       var tabs = [[1, 'STUDIO ONE', 'Live Radio'], [2, 'STUDIO TWO', 'DJ Studio']];
       if (MODE !== 'view') tabs.push([3, 'ROADSHOW', 'Equipment']);
+      var tabIndex = tabs.findIndex(function (t) { return t[0] === studio; });
+      // The active tab joins the calendar, so the calendar's corner under it is square.
+      var joinClass = LOCKED_STUDIO || tabIndex < 0 ? '' : (tabIndex === 0 ? ' join-left' : '') + (tabIndex === tabs.length - 1 ? ' join-right' : '');
       return h('div', null,
+        this.renderAdminPanel(),
+
         LOCKED_STUDIO ? null : h('div', { className: 'urb-tabs' },
           tabs.map(function (t) {
             return h('button', { key: t[0], className: 'urb-tab' + (studio === t[0] ? ' active' : ''), onClick: function () { this.setState({ studio: t[0] }); }.bind(this) },
@@ -2037,9 +2042,7 @@
           }, this)
         ),
 
-        this.renderAdminPanel(),
-
-        h('div', { className: 'urb-shell' },
+        h('div', { className: 'urb-shell' + joinClass },
           h('div', { className: 'urb-toolbar' },
             h('div', { style: { display: 'flex', gap: '6px' } },
               h('button', { className: 'btn btn-icon', onClick: this.prevWeek.bind(this), 'aria-label': 'Previous week' }, '‹'),
@@ -2117,7 +2120,7 @@
           page === 'equipment' ? this.renderEquipmentPage() : null,
           page === 'schedule' ? this.renderSchedule(studio) : null,
 
-          h('div', { className: 'urb-footer' }, 'Toby Gilday 2026')
+          h('div', { className: 'urb-footer' }, 'University Radio Bath, ' + new Date().getFullYear())
         ),
 
         overlays,

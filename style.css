@@ -7,10 +7,14 @@
 @font-face{font-family:'Futura';src:url("fonts/futura-700.ttf") format('truetype');font-weight:700;font-display:swap;}
 @font-face{font-family:'Futura';src:url("fonts/futura-800.ttf") format('truetype');font-weight:800;font-display:swap;}
 @font-face{font-family:'Futura';src:url("fonts/futura-900.ttf") format('truetype');font-weight:900;font-display:swap;}
+/* Bold Roboto stands in while Revue loads (or if it can't). One face covers every weight, so it's always bold. */
+@font-face{font-family:'Roboto';src:local('Roboto Bold'),local('Roboto-Bold'),url("fonts/roboto-700.ttf") format('truetype');font-weight:100 1000;font-display:swap;}
 @font-face{font-family:'Revue';src:url("fonts/revue.ttf") format('truetype');font-weight:400;font-display:swap;}
 
 :root{
-  --font-display:'Revue', Impact, 'Arial Narrow Bold', sans-serif;
+  --font-display:'Revue', 'Roboto', 'Arial Black', sans-serif;
+  --radius:12px;   /* every outer box: tabs, admin panel, calendar */
+  --gap:12px;      /* space between stacked boxes */
   --page:#eef5fd; --panel:#ffffff; --panel-alt:#f7fbff; --border:#c9defb; --line:#c3dbf5;
   --text:#01326c; --dim:#4f6e94; --faint:#7089a8; --accent:#0b2f5e; --accent-strong:#0a63c9;
   --chip:#eef6ff; --shadow:0 2px 10px rgba(1,50,108,.08);
@@ -39,7 +43,7 @@ button{-webkit-tap-highlight-color:transparent;}
 @media (min-width:760px){ .urb-wrap{padding:20px 20px 44px;} }
 
 /* header */
-.urb-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--border);box-shadow:var(--shadow);}
+.urb-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--border);box-shadow:var(--shadow);}
 @media (min-width:760px){ .urb-header{gap:18px;padding:16px 20px;} }
 .urb-logo{height:48px;width:auto;object-fit:contain;flex:none;cursor:pointer;transform-origin:center;}
 @media (min-width:760px){ .urb-logo{height:72px;} }
@@ -70,14 +74,16 @@ button{-webkit-tap-highlight-color:transparent;}
 .db-banner.error{background:var(--danger-bg);color:var(--danger);}
 
 /* studio tabs */
-.urb-tabs{display:flex;gap:8px;margin-top:16px;}
-.urb-tab{flex:1;text-align:left;padding:10px 14px;border-radius:11px 11px 0 0;cursor:pointer;border:1px solid transparent;background:transparent;color:var(--dim);}
+.urb-tabs{display:flex;gap:8px;margin-top:var(--gap);}
+.urb-tab{flex:1;text-align:left;padding:10px 14px;border-radius:var(--radius) var(--radius) 0 0;cursor:pointer;border:1px solid transparent;background:transparent;color:var(--dim);}
 .urb-tab.active{border-color:var(--border);border-bottom-color:var(--panel);margin-bottom:-1px;background:var(--panel);color:var(--text);}
 .urb-tab-title{font-family:var(--font-display);letter-spacing:normal;font-weight:900;font-size:14px;letter-spacing:.02em;}
 .urb-tab-sub{display:block;font-weight:600;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;opacity:.75;margin-top:2px;}
 
 /* shell / toolbar */
-.urb-shell{margin-top:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;}
+.urb-shell{margin-top:0;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+.urb-shell.join-left{border-top-left-radius:0;}
+.urb-shell.join-right{border-top-right-radius:0;}
 .urb-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel-alt);}
 @media (min-width:760px){ .urb-toolbar{padding:14px 18px;gap:12px;} }
 .urb-weeklabel{font-family:var(--font-display);letter-spacing:normal;font-weight:800;font-size:15px;}
@@ -136,9 +142,9 @@ button{-webkit-tap-highlight-color:transparent;}
 .urb-block-member{background:var(--member-bg);color:var(--text);border-color:var(--member-border);}
 .urb-block-admin{background:var(--admin-bg);color:#fff;border-color:var(--admin-bg);}
 .urb-block-podcast{border-width:2px;border-style:dashed;border-color:var(--podcast-border);}
-.urb-block-head{display:flex;align-items:center;gap:4px;justify-content:space-between;}
-.urb-block-title{font-family:var(--font-display);letter-spacing:normal;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.urb-block-meta{display:flex;gap:3px;flex:none;font-size:10px;}
+.urb-block-head{display:flex;align-items:center;gap:4px;}
+.urb-block-title{min-width:0;font-family:var(--font-display);letter-spacing:normal;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.urb-block-meta{display:flex;gap:3px;flex:none;margin-left:auto;font-size:10px;}
 .urb-block-time{font-weight:600;opacity:.9;margin-top:1px;}
 .urb-block-name{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
@@ -180,7 +186,7 @@ button{-webkit-tap-highlight-color:transparent;}
 .urb-register-toggle{margin-top:8px;}
 
 /* admin panel */
-.urb-admin-panel{margin-top:12px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 16px;}
+.urb-admin-panel{margin-top:var(--gap);background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;}
 .urb-admin-title{font-weight:800;font-size:14px;margin-bottom:10px;}
 .urb-admin-section{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);}
 .urb-req-row,.urb-member-row{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;background:var(--panel-alt);border:1px solid var(--border);margin-bottom:8px;}
